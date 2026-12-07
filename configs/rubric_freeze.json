@@ -1,0 +1,15 @@
+{
+  "rubric_sha256": "982fca90331acf39636a8323a3b1f910486d60630678a83b865412aeb650cdef",
+  "section9": {
+    "Rubric file SHA-256": "3afc0b7e4e282da005dd097afc615663efdca1849548be85a35e4a2407ee96e3",
+    "Annotator prompt SHA-256": "35338c93f52dcf1ab3d3ee803fc1448f1aecb9c26cf7d9db2be49594e961ec03",
+    "A1 model, version, decoding": "OpenAI gpt-4.1 (snapshot gpt-4.1-2025-04-14), temperature=0, max_tokens=320, json_object",
+    "A2 model, version, decoding": "DeepSeek deepseek-chat (snapshot deepseek-flash), temperature=0, max_tokens=320, json_object",
+    "Human auditor sample size and stratification seed": "200 stratified by model x arm, seed 20261210",
+    "Presentation shuffle seed": "20261208",
+    "Bootstrap seed": "20261209",
+    "Development problem IDs and seed": "40 GSM8K train IDs in configs/gsm8k_splits.json (dev_seed=20261204)",
+    "Development κ (items 1–4 of §7.3)": "item1=0.8609 [0.7448, 0.9479] (po=0.9357); item2a=0.8932 [0.7790, 0.9749] (n=274); item2b=0.2813 (po=0.9821, PABAK=0.9643); item3=0.8568 [0.7427, 0.9458]; item4=0.6349 (po=0.9403, PABAK=0.8806, n=67)",
+    "Freeze commit": "refs/tags/gsm8k-rubric-v1"
+  }
+}

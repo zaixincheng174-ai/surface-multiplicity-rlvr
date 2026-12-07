@@ -1,0 +1,162 @@
+{
+  "qwen": {
+    "201": {
+      "vanilla": {
+        "n_updates": 77,
+        "step1_firing_pct": 46.88,
+        "mean_firing_pct": 16.79,
+        "last10_mean_firing_pct": 2.66,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.056442
+      },
+      "our_method": {
+        "n_updates": 74,
+        "step1_firing_pct": 46.88,
+        "mean_firing_pct": 17.37,
+        "last10_mean_firing_pct": 4.14,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.071117
+      },
+      "best_baseline": {
+        "n_updates": 87,
+        "step1_firing_pct": 46.88,
+        "mean_firing_pct": 10.07,
+        "last10_mean_firing_pct": 0.55,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.106619
+      }
+    },
+    "202": {
+      "vanilla": {
+        "n_updates": 76,
+        "step1_firing_pct": 42.97,
+        "mean_firing_pct": 18.6,
+        "last10_mean_firing_pct": 4.77,
+        "final_firing_pct": 3.12,
+        "token_weighted_kl": 0.067176
+      },
+      "our_method": {
+        "n_updates": 74,
+        "step1_firing_pct": 42.97,
+        "mean_firing_pct": 20.29,
+        "last10_mean_firing_pct": 3.28,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.046363
+      },
+      "best_baseline": {
+        "n_updates": 75,
+        "step1_firing_pct": 42.97,
+        "mean_firing_pct": 12.88,
+        "last10_mean_firing_pct": 3.2,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.097067
+      }
+    },
+    "203": {
+      "vanilla": {
+        "n_updates": 74,
+        "step1_firing_pct": 45.31,
+        "mean_firing_pct": 17.52,
+        "last10_mean_firing_pct": 3.52,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.052814
+      },
+      "our_method": {
+        "n_updates": 74,
+        "step1_firing_pct": 45.31,
+        "mean_firing_pct": 20.01,
+        "last10_mean_firing_pct": 2.97,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.047753
+      },
+      "best_baseline": {
+        "n_updates": 81,
+        "step1_firing_pct": 45.31,
+        "mean_firing_pct": 12.38,
+        "last10_mean_firing_pct": 1.48,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.081879
+      }
+    }
+  },
+  "llama": {
+    "201": {
+      "vanilla": {
+        "n_updates": 85,
+        "step1_firing_pct": 21.09,
+        "mean_firing_pct": 8.84,
+        "last10_mean_firing_pct": 1.02,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.040971
+      },
+      "our_method": {
+        "n_updates": 81,
+        "step1_firing_pct": 21.09,
+        "mean_firing_pct": 8.8,
+        "last10_mean_firing_pct": 1.56,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.029364
+      },
+      "best_baseline": {
+        "n_updates": 84,
+        "step1_firing_pct": 21.09,
+        "mean_firing_pct": 6.48,
+        "last10_mean_firing_pct": 1.48,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.113545
+      }
+    },
+    "202": {
+      "vanilla": {
+        "n_updates": 83,
+        "step1_firing_pct": 9.38,
+        "mean_firing_pct": 7.32,
+        "last10_mean_firing_pct": 1.17,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.044611
+      },
+      "our_method": {
+        "n_updates": 80,
+        "step1_firing_pct": 9.38,
+        "mean_firing_pct": 8.02,
+        "last10_mean_firing_pct": 1.64,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.028433
+      },
+      "best_baseline": {
+        "n_updates": 92,
+        "step1_firing_pct": 9.38,
+        "mean_firing_pct": 5.15,
+        "last10_mean_firing_pct": 1.02,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.093855
+      }
+    },
+    "203": {
+      "vanilla": {
+        "n_updates": 85,
+        "step1_firing_pct": 4.69,
+        "mean_firing_pct": 9.36,
+        "last10_mean_firing_pct": 1.41,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.038997
+      },
+      "our_method": {
+        "n_updates": 81,
+        "step1_firing_pct": 4.69,
+        "mean_firing_pct": 9.76,
+        "last10_mean_firing_pct": 0.94,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.027337
+      },
+      "best_baseline": {
+        "n_updates": 92,
+        "step1_firing_pct": 4.69,
+        "mean_firing_pct": 6.34,
+        "last10_mean_firing_pct": 0.78,
+        "final_firing_pct": 0.0,
+        "token_weighted_kl": 0.082005
+      }
+    }
+  }
+}

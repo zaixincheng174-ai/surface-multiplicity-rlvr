@@ -1,0 +1,730 @@
+{
+  "model": [
+    "unsloth/Llama-3.2-3B-Instruct",
+    "006f5dcd1393c3add266de40994ba96225e9689d"
+  ],
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "arms": {
+    "vanilla": {
+      "method": "vanilla",
+      "lr": 2e-05
+    },
+    "our_method": {
+      "method": "invpi_mean",
+      "tau": 0.05,
+      "lr": 2e-05
+    },
+    "best_baseline": {
+      "method": "grpo_std",
+      "lr": 4e-05
+    }
+  },
+  "theta_nat": 2.2234578132629395,
+  "rubric_freeze": {
+    "receipt": "rubric_freeze.json",
+    "commit": "b3d5f420f5701d6a656ce31d1c07edd977ba5459",
+    "rubric_sha256": "982fca90331acf39636a8323a3b1f910486d60630678a83b865412aeb650cdef",
+    "annotator_prompt_sha256": "35338c93f52dcf1ab3d3ee803fc1448f1aecb9c26cf7d9db2be49594e961ec03"
+  },
+  "tokens_per_fit": 1572864,
+  "base": {
+    "201": {
+      "gsm8k_150": {
+        "problems": 150,
+        "rollouts": 1200,
+        "tokens": 236302,
+        "pass1": 0.5133333333333333,
+        "pass8": 0.8533333333333334,
+        "k": 8,
+        "mean_response_length": 196.91833333333332,
+        "firing_rate": 0.26,
+        "mean_firing_depth": 63.18589743589744,
+        "firing_depth_quantiles": {
+          "q25": 34.0,
+          "q50": 57.5,
+          "q75": 89.0
+        },
+        "kl_to_base": null
+      },
+      "svamp_150": {
+        "problems": 150,
+        "rollouts": 1200,
+        "tokens": 165703,
+        "pass1": 0.6591666666666667,
+        "pass8": 0.9133333333333333,
+        "k": 8,
+        "mean_response_length": 138.08583333333334,
+        "firing_rate": 0.30583333333333335,
+        "mean_firing_depth": 63.61035422343324,
+        "firing_depth_quantiles": {
+          "q25": 37.0,
+          "q50": 64.0,
+          "q75": 87.0
+        },
+        "kl_to_base": null
+      }
+    },
+    "202": {
+      "gsm8k_150": {
+        "problems": 150,
+        "rollouts": 1200,
+        "tokens": 235290,
+        "pass1": 0.5408333333333334,
+        "pass8": 0.8733333333333333,
+        "k": 8,
+        "mean_response_length": 196.075,
+        "firing_rate": 0.2625,
+        "mean_firing_depth": 61.47936507936508,
+        "firing_depth_quantiles": {
+          "q25": 35.0,
+          "q50": 58.0,
+          "q75": 84.0
+        },
+        "kl_to_base": null
+      },
+      "svamp_150": {
+        "problems": 150,
+        "rollouts": 1200,
+        "tokens": 165717,
+        "pass1": 0.6708333333333333,
+        "pass8": 0.9066666666666666,
+        "k": 8,
+        "mean_response_length": 138.0975,
+        "firing_rate": 0.29583333333333334,
+        "mean_firing_depth": 63.96338028169014,
+        "firing_depth_quantiles": {
+          "q25": 39.0,
+          "q50": 65.0,
+          "q75": 86.0
+        },
+        "kl_to_base": null
+      }
+    },
+    "203": {
+      "gsm8k_150": {
+        "problems": 150,
+        "rollouts": 1200,
+        "tokens": 237567,
+        "pass1": 0.5141666666666667,
+        "pass8": 0.8333333333333334,
+        "k": 8,
+        "mean_response_length": 197.9725,
+        "firing_rate": 0.24916666666666668,
+        "mean_firing_depth": 61.21739130434783,
+        "firing_depth_quantiles": {
+          "q25": 33.0,
+          "q50": 57.0,
+          "q75": 87.0
+        },
+        "kl_to_base": null
+      },
+      "svamp_150": {
+        "problems": 150,
+        "rollouts": 1200,
+        "tokens": 165231,
+        "pass1": 0.6483333333333333,
+        "pass8": 0.9,
+        "k": 8,
+        "mean_response_length": 137.6925,
+        "firing_rate": 0.31833333333333336,
+        "mean_firing_depth": 62.14397905759162,
+        "firing_depth_quantiles": {
+          "q25": 36.25,
+          "q50": 61.0,
+          "q75": 84.0
+        },
+        "kl_to_base": null
+      }
+    }
+  },
+  "fits": [
+    {
+      "config": {
+        "method": "vanilla",
+        "lr": 2e-05
+      },
+      "seed": 201,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572858,
+      "tail_tokens": 6,
+      "updates": 84,
+      "arm": "vanilla",
+      "shared_step0": "201/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 167694,
+          "pass1": 0.755,
+          "pass8": 0.9333333333333333,
+          "k": 8,
+          "mean_response_length": 139.745,
+          "firing_rate": 0.028333333333333332,
+          "mean_firing_depth": 70.8529411764706,
+          "firing_depth_quantiles": {
+            "q25": 53.25,
+            "q50": 72.0,
+            "q75": 95.75
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 113388,
+          "pass1": 0.8316666666666667,
+          "pass8": 0.9333333333333333,
+          "k": 8,
+          "mean_response_length": 94.49,
+          "firing_rate": 0.07333333333333333,
+          "mean_firing_depth": 72.2840909090909,
+          "firing_depth_quantiles": {
+            "q25": 45.75,
+            "q50": 76.0,
+            "q75": 93.25
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "invpi_mean",
+        "tau": 0.05,
+        "lr": 2e-05
+      },
+      "seed": 201,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572859,
+      "tail_tokens": 5,
+      "updates": 80,
+      "arm": "our_method",
+      "shared_step0": "201/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 167008,
+          "pass1": 0.7258333333333333,
+          "pass8": 0.9333333333333333,
+          "k": 8,
+          "mean_response_length": 139.17333333333335,
+          "firing_rate": 0.03166666666666667,
+          "mean_firing_depth": 73.39473684210526,
+          "firing_depth_quantiles": {
+            "q25": 45.25,
+            "q50": 76.5,
+            "q75": 101.5
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 112245,
+          "pass1": 0.8216666666666667,
+          "pass8": 0.92,
+          "k": 8,
+          "mean_response_length": 93.5375,
+          "firing_rate": 0.07416666666666667,
+          "mean_firing_depth": 62.73033707865169,
+          "firing_depth_quantiles": {
+            "q25": 38.0,
+            "q50": 65.0,
+            "q75": 86.0
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "grpo_std",
+        "lr": 4e-05
+      },
+      "seed": 201,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572859,
+      "tail_tokens": 5,
+      "updates": 83,
+      "arm": "best_baseline",
+      "shared_step0": "201/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 193371,
+          "pass1": 0.7691666666666667,
+          "pass8": 0.9333333333333333,
+          "k": 8,
+          "mean_response_length": 161.1425,
+          "firing_rate": 0.023333333333333334,
+          "mean_firing_depth": 75.35714285714286,
+          "firing_depth_quantiles": {
+            "q25": 41.75,
+            "q50": 70.5,
+            "q75": 104.5
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 131618,
+          "pass1": 0.845,
+          "pass8": 0.92,
+          "k": 8,
+          "mean_response_length": 109.68166666666667,
+          "firing_rate": 0.06,
+          "mean_firing_depth": 67.625,
+          "firing_depth_quantiles": {
+            "q25": 42.0,
+            "q50": 61.5,
+            "q75": 91.5
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "vanilla",
+        "lr": 2e-05
+      },
+      "seed": 202,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572864,
+      "tail_tokens": 0,
+      "updates": 83,
+      "arm": "vanilla",
+      "shared_step0": "202/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 174547,
+          "pass1": 0.7641666666666667,
+          "pass8": 0.9533333333333334,
+          "k": 8,
+          "mean_response_length": 145.45583333333335,
+          "firing_rate": 0.0325,
+          "mean_firing_depth": 76.53846153846153,
+          "firing_depth_quantiles": {
+            "q25": 53.5,
+            "q50": 70.0,
+            "q75": 107.0
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 119363,
+          "pass1": 0.8525,
+          "pass8": 0.94,
+          "k": 8,
+          "mean_response_length": 99.46916666666667,
+          "firing_rate": 0.10916666666666666,
+          "mean_firing_depth": 75.77862595419847,
+          "firing_depth_quantiles": {
+            "q25": 54.0,
+            "q50": 77.0,
+            "q75": 99.0
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "invpi_mean",
+        "tau": 0.05,
+        "lr": 2e-05
+      },
+      "seed": 202,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572859,
+      "tail_tokens": 5,
+      "updates": 79,
+      "arm": "our_method",
+      "shared_step0": "202/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 171301,
+          "pass1": 0.7408333333333333,
+          "pass8": 0.9533333333333334,
+          "k": 8,
+          "mean_response_length": 142.75083333333333,
+          "firing_rate": 0.04416666666666667,
+          "mean_firing_depth": 56.679245283018865,
+          "firing_depth_quantiles": {
+            "q25": 34.0,
+            "q50": 54.0,
+            "q75": 70.0
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 119074,
+          "pass1": 0.825,
+          "pass8": 0.9333333333333333,
+          "k": 8,
+          "mean_response_length": 99.22833333333334,
+          "firing_rate": 0.08833333333333333,
+          "mean_firing_depth": 70.86792452830188,
+          "firing_depth_quantiles": {
+            "q25": 44.0,
+            "q50": 71.0,
+            "q75": 95.75
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "grpo_std",
+        "lr": 4e-05
+      },
+      "seed": 202,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572863,
+      "tail_tokens": 1,
+      "updates": 91,
+      "arm": "best_baseline",
+      "shared_step0": "202/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 165626,
+          "pass1": 0.78,
+          "pass8": 0.96,
+          "k": 8,
+          "mean_response_length": 138.02166666666668,
+          "firing_rate": 0.025833333333333333,
+          "mean_firing_depth": 80.6774193548387,
+          "firing_depth_quantiles": {
+            "q25": 60.5,
+            "q50": 84.0,
+            "q75": 103.0
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 112222,
+          "pass1": 0.8358333333333333,
+          "pass8": 0.9266666666666666,
+          "k": 8,
+          "mean_response_length": 93.51833333333333,
+          "firing_rate": 0.065,
+          "mean_firing_depth": 69.74358974358974,
+          "firing_depth_quantiles": {
+            "q25": 47.25,
+            "q50": 71.5,
+            "q75": 89.75
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "vanilla",
+        "lr": 2e-05
+      },
+      "seed": 203,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572860,
+      "tail_tokens": 4,
+      "updates": 84,
+      "arm": "vanilla",
+      "shared_step0": "203/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 158498,
+          "pass1": 0.75,
+          "pass8": 0.9266666666666666,
+          "k": 8,
+          "mean_response_length": 132.08166666666668,
+          "firing_rate": 0.019166666666666665,
+          "mean_firing_depth": 58.69565217391305,
+          "firing_depth_quantiles": {
+            "q25": 29.5,
+            "q50": 47.0,
+            "q75": 86.0
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 108123,
+          "pass1": 0.8308333333333333,
+          "pass8": 0.9,
+          "k": 8,
+          "mean_response_length": 90.1025,
+          "firing_rate": 0.060833333333333336,
+          "mean_firing_depth": 68.43835616438356,
+          "firing_depth_quantiles": {
+            "q25": 32.0,
+            "q50": 73.0,
+            "q75": 98.0
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "invpi_mean",
+        "tau": 0.05,
+        "lr": 2e-05
+      },
+      "seed": 203,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572857,
+      "tail_tokens": 7,
+      "updates": 80,
+      "arm": "our_method",
+      "shared_step0": "203/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 166745,
+          "pass1": 0.7466666666666667,
+          "pass8": 0.9666666666666667,
+          "k": 8,
+          "mean_response_length": 138.95416666666668,
+          "firing_rate": 0.015,
+          "mean_firing_depth": 76.33333333333333,
+          "firing_depth_quantiles": {
+            "q25": 52.25,
+            "q50": 92.0,
+            "q75": 103.75
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 112656,
+          "pass1": 0.8566666666666667,
+          "pass8": 0.9466666666666667,
+          "k": 8,
+          "mean_response_length": 93.88,
+          "firing_rate": 0.045,
+          "mean_firing_depth": 72.98148148148148,
+          "firing_depth_quantiles": {
+            "q25": 46.5,
+            "q50": 73.5,
+            "q75": 92.75
+          },
+          "kl_to_base": null
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "grpo_std",
+        "lr": 4e-05
+      },
+      "seed": 203,
+      "training_tokens": 1572864,
+      "optimizer_tokens": 1572863,
+      "tail_tokens": 1,
+      "updates": 91,
+      "arm": "best_baseline",
+      "shared_step0": "203/shared_base",
+      "eval": {
+        "gsm8k_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 160059,
+          "pass1": 0.7741666666666667,
+          "pass8": 0.9466666666666667,
+          "k": 8,
+          "mean_response_length": 133.3825,
+          "firing_rate": 0.011666666666666667,
+          "mean_firing_depth": 69.5,
+          "firing_depth_quantiles": {
+            "q25": 40.25,
+            "q50": 70.5,
+            "q75": 93.25
+          },
+          "kl_to_base": null
+        },
+        "svamp_150": {
+          "problems": 150,
+          "rollouts": 1200,
+          "tokens": 105881,
+          "pass1": 0.8325,
+          "pass8": 0.9333333333333333,
+          "k": 8,
+          "mean_response_length": 88.23416666666667,
+          "firing_rate": 0.0425,
+          "mean_firing_depth": 50.07843137254902,
+          "firing_depth_quantiles": {
+            "q25": 20.0,
+            "q50": 29.0,
+            "q75": 82.5
+          },
+          "kl_to_base": null
+        }
+      }
+    }
+  ],
+  "paired": {
+    "gsm8k_150": {
+      "our_method-minus-vanilla": {
+        "pass1": {
+          "differences": [
+            -0.029166666666666674,
+            -0.023333333333333317,
+            -0.0033333333333332993
+          ],
+          "mean": -0.018611111111111096,
+          "lower95": -0.04145209459072053,
+          "df": 2
+        },
+        "pass8": {
+          "differences": [
+            0.0,
+            0.0,
+            0.040000000000000036
+          ],
+          "mean": 0.013333333333333345,
+          "lower95": -0.025599807738049714,
+          "df": 2
+        }
+      },
+      "our_method-minus-best_baseline": {
+        "pass1": {
+          "differences": [
+            -0.043333333333333335,
+            -0.03916666666666668,
+            -0.02749999999999997
+          ],
+          "mean": -0.03666666666666666,
+          "lower95": -0.05050311738283855,
+          "df": 2
+        },
+        "pass8": {
+          "differences": [
+            0.0,
+            -0.006666666666666599,
+            0.020000000000000018
+          ],
+          "mean": 0.004444444444444473,
+          "lower95": -0.018951461630179574,
+          "df": 2
+        }
+      },
+      "best_baseline-minus-vanilla": {
+        "pass1": {
+          "differences": [
+            0.01416666666666666,
+            0.015833333333333366,
+            0.02416666666666667
+          ],
+          "mean": 0.018055555555555564,
+          "lower95": 0.00902344908096056,
+          "df": 2
+        },
+        "pass8": {
+          "differences": [
+            0.0,
+            0.006666666666666599,
+            0.020000000000000018
+          ],
+          "mean": 0.008888888888888872,
+          "lower95": -0.008279012616690203,
+          "df": 2
+        }
+      }
+    },
+    "svamp_150": {
+      "our_method-minus-vanilla": {
+        "pass1": {
+          "differences": [
+            -0.010000000000000009,
+            -0.02750000000000008,
+            0.025833333333333375
+          ],
+          "mean": -0.003888888888888905,
+          "lower95": -0.04972182349640506,
+          "df": 2
+        },
+        "pass8": {
+          "differences": [
+            -0.013333333333333308,
+            -0.006666666666666599,
+            0.046666666666666634
+          ],
+          "mean": 0.00888888888888891,
+          "lower95": -0.046551928299589734,
+          "df": 2
+        }
+      },
+      "our_method-minus-best_baseline": {
+        "pass1": {
+          "differences": [
+            -0.023333333333333317,
+            -0.010833333333333361,
+            0.02416666666666667
+          ],
+          "mean": -0.003333333333333336,
+          "lower95": -0.0448426854818489,
+          "df": 2
+        },
+        "pass8": {
+          "differences": [
+            0.0,
+            0.00666666666666671,
+            0.013333333333333308
+          ],
+          "mean": 0.006666666666666672,
+          "lower95": -0.004572363072313636,
+          "df": 2
+        }
+      },
+      "best_baseline-minus-vanilla": {
+        "pass1": {
+          "differences": [
+            0.013333333333333308,
+            -0.01666666666666672,
+            0.0016666666666667052
+          ],
+          "mean": -0.0005555555555555683,
+          "lower95": -0.02605065312351953,
+          "df": 2
+        },
+        "pass8": {
+          "differences": [
+            -0.013333333333333308,
+            -0.013333333333333308,
+            0.033333333333333326
+          ],
+          "mean": 0.0022222222222222365,
+          "lower95": -0.04319977569439125,
+          "df": 2
+        }
+      }
+    }
+  },
+  "units": "probability difference",
+  "semantic_coverage": "pending blinded rubric annotations"
+}

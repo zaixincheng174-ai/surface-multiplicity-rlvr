@@ -1,0 +1,124 @@
+You will see one grade-school math word problem, its correct numeric answer, and one solution written by a student. The solution's final answer is already known to be correct. Your task is to classify **how** the solution reaches the answer, not whether it is well written.
+
+1. Read the solution and identify the steps that actually produce the final answer. Ignore abandoned attempts, side remarks and checks made after the answer.
+2. Check support (rules 4.1–4.6). If any rule is violated on those steps, output `UNS` with the rule number.
+3. Otherwise test the criteria in this order and output the first that holds: F2, F4, F5, F3, F6, F1 (definitions and bright lines in §3.1, exclusions in §3.4). A criterion holds if any one step on the answer path meets it, not only the last step.
+4. If two readings are equally plausible and lead to different codes, output `AMB` and say which two codes and why.
+5. If the text contains no mathematical route, output `UNC`.
+6. Copy into `decisive_span` **one short excerpt** of the solution showing the step that decided your code: a single line of the solution, **at most 120 characters, with no line breaks**. Copy the characters exactly as they appear, including spaces, symbols, LaTeX commands and markdown. Do not retype, reformat, join lines, shorten with "…", or correct anything. If the deciding computation spans several lines, copy only the one line that contains the decisive operation. If that line is longer than 120 characters, copy a contiguous part of it that contains the operation.
+7. If the solution contains a second complete and supported route after the first, give its code in `second_route`.
+
+Return only the JSON object specified in §7.2.
+
+=== RUBRIC REFERENCE (§3–§6) ===
+
+## 3. Method families
+
+### 3.1 Definitions
+
+A family describes the *structure of the route from the givens to the answer*, not its wording, ordering or notation. Only steps on the supported path that produces the final answer count. Abandoned attempts, side remarks and post-hoc checks do not. A criterion holds if **any one step** on that path satisfies it. The decisive step need not be the last step: a trace whose final step is an addition or subtraction is still F3, F4 or F5 if an earlier step on the path meets that criterion.
+
+| Code | Family | Criterion (must hold for a step on the answer path) |
+|---|---|---|
+| **F2** | Algebraic equation | A symbol (or named unknown) stands for an unknown quantity, an equation is written in which that unknown is **not already isolated**, and the answer is obtained by transforming the equation (inverse operations on both sides, substitution, or solving a system). |
+| **F4** | Working backwards | Without an equation in an unknown, the trace recovers an earlier or initial quantity by starting from a later state (final amount, total after changes) and **inverting the problem's stated operations** in reverse order. **Bright line:** the asked quantity is the *input* of an operation the problem describes (a change over time, a stated transformation, or a miscount), and the trace applies the *inverse* of that operation to its *output*. The output may be stated or computed first (for example, a future age computed from the givens, then the elapsed years subtracted). A distorted total counts as a later state: undoing a miscount (subtracting double-counted items, adding uncounted items) to recover the true count is F4. Applying the problem's operations in their stated direction, from the earlier state to the later one, is F1. |
+| **F5** | Complement | The trace computes a quantity that the problem neither states nor asks for, which together with the asked quantity partitions a stated or computed whole, and obtains the answer as *whole − complement*. The complement must have the **same kind and unit as the answer** (count, money, time, length …). **Bright line:** the complement's size must be computed as a *share of that same whole*: a stated fraction or percentage of the whole (for example $30\%$ of the whole), or a sum of such shares. Subtracting from a total a count the problem states, or a sum of counts each stated or computed from a quantity other than the whole (for example removals given per subgroup), is F1. Subtracting percentages or fractions is never F5 (see F3). |
+| **F3** | Rate, ratio or scale factor | The trace computes a per-unit rate, unit value, ratio or scale factor that is **not stated in the problem** and applies it to a different quantity, or sets up a proportion $a/b=c/d$. Converting a stated percentage to a decimal and multiplying is F3 only if the percentage or fraction used is itself derived (for example $100\%-40\%=60\%$) or a new unit value is formed. **Bright line:** a rate is *stated* if the problem gives it per unit (a price per pound, a weight per item, a speed in miles per hour). Multiplying or dividing by a stated rate, including dividing a total by it to recover an amount, is F1. F3 requires forming a new rate, ratio or scale factor and then applying it: dividing two given quantities (distance ÷ time), combining stated rates into a net rate (gain per day minus loss per night), or deriving a fraction ($1-20\%=80\%$). |
+| **F6** | Enumeration or trial | The answer is reached by listing cases, tabulating successive states period by period, or testing trial values against a stated condition until one satisfies it. |
+| **F1** | Forward arithmetic chain | None of the above: each step applies one operation to given or previously computed quantities, moving forward from the givens to the asked quantity. |
+
+### 3.2 Decision order
+
+Apply the criteria in this order and stop at the first that holds:
+
+1. Not eligible → not annotated.
+2. Support check fails (§4) → `UNS`.
+3. F2 → F4 → F5 → F3 → F6 → F1.
+4. If a criterion "holds" only under a reading that the annotator considers no more plausible than another reading that leads to a different code → `AMB` (§5).
+5. Not a mathematical route at all (answer stated with no derivation, pure restatement, non-mathematical text) → `UNC`.
+
+The order is fixed so that two annotators applying the same tests reach the same code. It is not a ranking of quality.
+
+### 3.3 Partitions
+
+- **Primary partition:** six families {F1}, {F2}, {F3}, {F4}, {F5}, {F6}.
+- **Coarse partition (pre-registered sensitivity):** {F1}, {F2, F4}, {F3}, {F5}, {F6}. F2 and F4 both invert stated relations, so their separation is the one most likely to be contested.
+
+### 3.4 Differences that never make two traces distinct
+
+All of the following stay within one family:
+
+- order of commutative or independent operations; combining or splitting arithmetic steps;
+- distributive regrouping, for example $(a+b)c$ versus $ac+bc$;
+- naming a computed quantity with a letter (`let x = 3 × 5 = 15` is F1, not F2);
+- units, rounding, number formatting, verbal versus symbolic presentation;
+- different but equivalent decimal or fraction forms;
+- a final verification step appended after the answer has been reached.
+
+## 4. Support check (`UNS`)
+
+An eligible trace is `UNS` if **any** of the following holds on the path that produces the final answer:
+
+1. **Unsourced number.** A number is used that is neither given in the problem, nor computed earlier in the trace, nor one of these standard constants: 60 (s/min, min/h), 24 (h/day), 7 (days/week), 12 (items/dozen, months/year), 52 (weeks/year), 365 (days/year), 100 (per cent), 1000 (metric prefixes), 2 (pair, half, double), 4 (quarter).
+2. **Arithmetic error.** A stated computation is wrong, whether or not the final answer is correct (for example errors that cancel, or an error followed by an unexplained jump to the right number).
+3. **Missing derivation.** The final answer appears without a chain connecting it to the givens, or after a chain that produces a different number.
+4. **Silent repair.** A wrong intermediate value is replaced by a correct one without an explicit statement of the correction. An explicit correction ("that is wrong; it should be …") followed by a supported chain is allowed, and only the corrected chain is classified.
+5. **Unjustified guess.** A value is asserted without being checked against the problem's conditions. Checked trial values are F6, not `UNS`.
+6. **Misread problem.** The chain solves a different problem that happens to yield the same number.
+
+Rounding of intermediate values is allowed only if the problem implies whole units or the rounding does not change any later value used.
+
+## 5. Ambiguity (`AMB`)
+
+Label `AMB` when, after the decision order of §3.2:
+
+- two readings of the answer path lead to different codes and neither is more plausible (for example, it is unclear whether a subtraction undoes a stated operation, F4, or removes a complement, F5);
+- the answer path cannot be identified because the trace contains two complete routes and it is unclear which produced the stated answer;
+- the trace uses two families for two indispensable sub-results and the decision order still gives no single first-satisfied criterion because a step is unreadable.
+
+A trace with two complete, separately supported routes in sequence is **not** ambiguous: label the first complete route and set the flag `second_route` with the code of the second. `second_route` does not count toward primary coverage (§7.3).
+
+## 6. Constructed calibration examples
+
+These examples are written for this rubric and are **not** GSM8K items. They are illustrative only. Calibration uses the development set of §8.
+
+**E1. Complement versus scale.** *"In a class of 50 students, 40% failed a test. How many passed?"*
+- $50\times0.4=20$ failed; $50-20=30$ → **F5** (complement is a count, like the answer).
+- $100\%-40\%=60\%$; $0.6\times50=30$ → **F3** (derived fraction applied as a scale factor; the subtraction is on percentages, not counts).
+- `let p = passed; p = 50 − 20 = 30` after computing 20 failed → **F5** (the letter names a computed quantity; §3.4).
+
+**E2. Equation versus working backwards versus forward.** *"Mia doubled her savings and then spent \$15, leaving \$45. How much did she start with?"*
+- $2x-15=45\Rightarrow 2x=60\Rightarrow x=30$ → **F2**.
+- $45+15=60$ before spending; $60/2=30$ → **F4**.
+- Trying $x=20$: $25\neq45$; $x=30$: $45$ ✓ → **F6**.
+
+**E3. Unit rate versus forward chain.** *"5 notebooks cost \$20. How much do 8 notebooks cost?"*
+- $20/5=4$ per notebook; $8\times4=32$ → **F3**.
+- $8/5=1.6$; $1.6\times20=32$ → **F3** (same family: scale factor).
+- This problem admits essentially one family. It still counts in the denominator.
+
+**E4. Unsupported.** *E3 again:* "Each notebook is \$4, so 8 cost \$32." The value 4 is not derived → **UNS** (rule 4.1).
+
+**E5. Tabulation.** *"A tank holds 10 L and gains 3 L each hour. After how many hours does it first hold more than 20 L?"*
+- Listing 13, 16, 19, 22 → 4 hours → **F6**.
+- Gap $20-10=10$; $10/3=3.33$, so 4 hours → **F1** (forward operations on givens; no new rate or scale factor is formed and applied elsewhere).
+- $10+3h>20\Rightarrow h>3.33\Rightarrow h=4$ → **F2**.
+
+**E6. Stated versus derived rates.**
+- *"A printer prints 12 pages in 3 minutes. How many pages does it print in 20 minutes?"* $12/3=4$ pages per minute; $4\times20=80$ → **F3** (new rate formed from two given quantities).
+- *"A printer prints 4 pages per minute. Paper costs \$0.05 per page, and a job's paper cost \$2. How many minutes did the job take?"* $2/0.05=40$ pages; $40/4=10$ → **F1** (both divisors are stated rates).
+- *"A pool gains 5 L per hour from a hose and loses 2 L per hour to a leak. How many hours until it has gained 30 L?"* $5-2=3$ L per hour; $30/3=10$ → **F3** (net rate formed from two stated rates).
+
+**E7. Complement versus subtracting stated or subgroup removals.**
+- *"A shop had 80 mugs and sold 25% of them. How many are left?"* $80\times0.25=20$; $80-20=60$ → **F5** (the subtracted count is a share of the same whole).
+- Same problem: $100\%-25\%=75\%$; $0.75\times80=60$ → **F3**.
+- *"A shop had 80 mugs, 30 blue and 50 white. It sold 1/3 of the blue mugs and 8 white mugs. How many are left?"* $30/3=10$; $10+8=18$; $80-18=62$ → **F1** (10 is a share of the blue mugs, not of the 80, and 8 is stated).
+
+**E8. Working backwards from a computed later state or a miscount.**
+- *"In 3 years, Ana will be twice as old as her brother, who is 9 now. How old is Ana now?"* $2\times(9+3)=24$; $24-3=21$ → **F4** (the later age is computed, then the elapsed years are undone).
+- Same problem: let $a$ be Ana's age now; $a+3=24\Rightarrow a=21$ → **F2**.
+- *"Leo counted 45 books, but he counted 4 books twice and missed 6. How many books are there?"* $45-4+6=47$ → **F4** (undoes the miscount to recover the true count).
+- *"Leo had 45 books, gave away 4 and bought 6. How many does he have now?"* $45-4+6=47$ → **F1** (same arithmetic, but it applies the stated changes forward).
+
+=== REQUIRED JSON SCHEMA (§7.2) ===
+{"trace_id": "<id>", "code": "F1|F2|F3|F4|F5|F6|UNS|AMB|UNC", "decisive_span": "<exact verbatim substring of the student solution>", "uns_rule": "4.1|4.2|4.3|4.4|4.5|4.6 or null", "amb_reason": "<string or null>", "second_route": "F1|F2|F3|F4|F5|F6 or null"}

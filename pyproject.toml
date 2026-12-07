@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "surface-multiplicity-rlvr"
+version = "1.0.0"
+description = "Code, reproduction scripts, and online data appendices for Prospective Geometry of Surface Multiplicity in Verifiable Policy Optimization."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Zaixin Cheng", email = "zche585@uwo.ca"},
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.4.0",
+    "transformers>=4.46.0",
+    "peft==0.17.1",
+    "datasets>=2.20.0",
+    "accelerate>=0.34.0",
+]
+
+[project.urls]
+Repository = "https://github.com/zaixincheng174-ai/surface-multiplicity-rlvr"

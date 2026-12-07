@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, data, or online appendices, please cite the accompanying manuscript."
+type: software
+title: "Prospective Geometry of Surface Multiplicity in Verifiable Policy Optimization"
+authors:
+  - family-names: Cheng
+    given-names: Zaixin
+    email: zche585@uwo.ca
+    affiliation: "Department of Computer Science, Western University"
+repository-code: "https://github.com/zaixincheng174-ai/surface-multiplicity-rlvr"
+license: MIT
+year: 2026
+keywords:
+  - reinforcement learning with verifiable rewards
+  - policy gradient
+  - mode collapse
+  - neural tangent kernel
+  - importance weighting

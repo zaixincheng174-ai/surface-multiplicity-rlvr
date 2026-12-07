@@ -1,0 +1,11 @@
+# Core reproduction (tables, figures, theory verification)
+numpy>=1.26.0
+matplotlib>=3.8.0
+scipy>=1.11.0
+
+# Optional: full GPU fine-tuning & evaluation (Sections 7-9)
+# torch>=2.4.0
+# transformers>=4.46.0
+# peft==0.17.1
+# datasets>=2.20.0
+# accelerate>=0.34.0

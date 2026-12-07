@@ -1,0 +1,982 @@
+{
+  "n_eligible_traces": 15095,
+  "n_disagreements_adjudicated": 1576,
+  "s76_multi_method_count": 102,
+  "models": {
+    "t3b_qwen": {
+      "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "official_cli_path": "results/annotation/t3b_qwen_coverage8_official.json",
+      "adjudicated_labels_path": "results/annotation/adjudicated_labels_t3b_qwen.jsonl",
+      "per_arm_distribution_adjudicated": {
+        "vanilla": {
+          "F1": 1990,
+          "F2": 112,
+          "F5": 94,
+          "F3": 90,
+          "UNS": 17,
+          "AMB": 11,
+          "F4": 6
+        },
+        "our_method": {
+          "F1": 1900,
+          "F3": 98,
+          "F2": 120,
+          "F5": 82,
+          "UNS": 27,
+          "AMB": 7,
+          "F4": 8,
+          "UNC": 1
+        },
+        "best_baseline": {
+          "F1": 1989,
+          "F3": 139,
+          "F2": 130,
+          "F5": 77,
+          "UNS": 15,
+          "AMB": 11,
+          "F4": 3,
+          "UNC": 1
+        }
+      },
+      "per_arm_distribution_a1": {
+        "vanilla": {
+          "F1": 2005,
+          "F2": 117,
+          "F5": 46,
+          "F3": 77,
+          "UNC": 30,
+          "F4": 36,
+          "UNS": 9
+        },
+        "our_method": {
+          "F1": 1900,
+          "F3": 81,
+          "F2": 120,
+          "F5": 44,
+          "F4": 34,
+          "UNC": 47,
+          "UNS": 17
+        },
+        "best_baseline": {
+          "F1": 1992,
+          "F3": 97,
+          "F2": 130,
+          "F4": 36,
+          "F5": 56,
+          "UNS": 10,
+          "UNC": 42,
+          "F6": 2
+        }
+      },
+      "per_arm_distribution_a2": {
+        "vanilla": {
+          "F1": 1934,
+          "F2": 110,
+          "F3": 131,
+          "F5": 122,
+          "UNS": 17,
+          "F4": 6
+        },
+        "our_method": {
+          "F1": 1847,
+          "F3": 131,
+          "F2": 117,
+          "F5": 110,
+          "UNS": 28,
+          "F4": 9,
+          "UNC": 1
+        },
+        "best_baseline": {
+          "F1": 1943,
+          "F3": 170,
+          "UNC": 6,
+          "F2": 129,
+          "F5": 96,
+          "UNS": 17,
+          "F4": 4
+        }
+      },
+      "analyses": {
+        "primary_adjudicated_official": {
+          "arm_means": {
+            "vanilla": 0.09999999999999999,
+            "our_method": 0.11111111111111112,
+            "best_baseline": 0.12666666666666668
+          },
+          "by_seed": {
+            "201_vanilla": 0.08666666666666667,
+            "201_our_method": 0.12666666666666668,
+            "201_best_baseline": 0.11333333333333333,
+            "202_vanilla": 0.12,
+            "202_our_method": 0.1,
+            "202_best_baseline": 0.16,
+            "203_vanilla": 0.09333333333333334,
+            "203_our_method": 0.10666666666666667,
+            "203_best_baseline": 0.10666666666666667
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.04000000000000001,
+                  -0.01999999999999999,
+                  0.013333333333333336
+                ],
+                "mean": 0.011111111111111118,
+                "lower95": -0.03956848096135509,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.01333333333333335,
+                  -0.06,
+                  0.0
+                ],
+                "mean": -0.01555555555555555,
+                "lower95": -0.08141026005920632,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.026666666666666658,
+                  0.04000000000000001,
+                  0.013333333333333336
+                ],
+                "mean": 0.02666666666666667,
+                "lower95": 0.004188607188706006,
+                "df": 2
+              }
+            }
+          }
+        },
+        "a1_only": {
+          "arm_means": {
+            "vanilla": 0.08888888888888889,
+            "our_method": 0.10444444444444445,
+            "best_baseline": 0.10666666666666667
+          },
+          "by_seed": {
+            "201_vanilla": 0.08666666666666667,
+            "201_our_method": 0.10666666666666667,
+            "201_best_baseline": 0.11333333333333333,
+            "202_vanilla": 0.08,
+            "202_our_method": 0.09333333333333334,
+            "202_best_baseline": 0.13333333333333333,
+            "203_vanilla": 0.1,
+            "203_our_method": 0.11333333333333333,
+            "203_best_baseline": 0.07333333333333333
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.020000000000000004,
+                  0.013333333333333336,
+                  0.013333333333333322
+                ],
+                "mean": 0.015555555555555553,
+                "lower95": 0.009066698710325043,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  -0.006666666666666654,
+                  -0.039999999999999994,
+                  0.039999999999999994
+                ],
+                "mean": -0.002222222222222218,
+                "lower95": -0.069967876578871,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.026666666666666658,
+                  0.05333333333333333,
+                  -0.026666666666666672
+                ],
+                "mean": 0.01777777777777777,
+                "lower95": -0.050893828244538405,
+                "df": 2
+              }
+            }
+          }
+        },
+        "a2_only": {
+          "arm_means": {
+            "vanilla": 0.10444444444444445,
+            "our_method": 0.11333333333333334,
+            "best_baseline": 0.13333333333333333
+          },
+          "by_seed": {
+            "201_vanilla": 0.09333333333333334,
+            "201_our_method": 0.13333333333333333,
+            "201_best_baseline": 0.10666666666666667,
+            "202_vanilla": 0.1,
+            "202_our_method": 0.1,
+            "202_best_baseline": 0.17333333333333334,
+            "203_vanilla": 0.12,
+            "203_our_method": 0.10666666666666667,
+            "203_best_baseline": 0.12
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.039999999999999994,
+                  0.0,
+                  -0.013333333333333322
+                ],
+                "mean": 0.00888888888888889,
+                "lower95": -0.03790292326035925,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.026666666666666658,
+                  -0.07333333333333333,
+                  -0.013333333333333322
+                ],
+                "mean": -0.02,
+                "lower95": -0.10485281374238573,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.013333333333333336,
+                  0.07333333333333333,
+                  0.0
+                ],
+                "mean": 0.02888888888888889,
+                "lower95": -0.03696581561476185,
+                "df": 2
+              }
+            }
+          }
+        },
+        "strict_agreement": {
+          "arm_means": {
+            "vanilla": 0.02666666666666667,
+            "our_method": 0.04,
+            "best_baseline": 0.05111111111111111
+          },
+          "by_seed": {
+            "201_vanilla": 0.02666666666666667,
+            "201_our_method": 0.05333333333333334,
+            "201_best_baseline": 0.04,
+            "202_vanilla": 0.02666666666666667,
+            "202_our_method": 0.03333333333333333,
+            "202_best_baseline": 0.08,
+            "203_vanilla": 0.02666666666666667,
+            "203_our_method": 0.03333333333333333,
+            "203_best_baseline": 0.03333333333333333
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.02666666666666667,
+                  0.0066666666666666645,
+                  0.0066666666666666645
+                ],
+                "mean": 0.013333333333333332,
+                "lower95": -0.0061332372023581785,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.013333333333333336,
+                  -0.04666666666666667,
+                  0.0
+                ],
+                "mean": -0.011111111111111112,
+                "lower95": -0.06422469347550212,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.013333333333333332,
+                  0.05333333333333333,
+                  0.0066666666666666645
+                ],
+                "mean": 0.024444444444444442,
+                "lower95": -0.018105835411150795,
+                "df": 2
+              }
+            }
+          }
+        },
+        "coarse_partition": {
+          "arm_means": {
+            "vanilla": 0.09777777777777778,
+            "our_method": 0.10888888888888888,
+            "best_baseline": 0.12666666666666668
+          },
+          "by_seed": {
+            "201_vanilla": 0.08666666666666667,
+            "201_our_method": 0.12,
+            "201_best_baseline": 0.11333333333333333,
+            "202_vanilla": 0.11333333333333333,
+            "202_our_method": 0.1,
+            "202_best_baseline": 0.16,
+            "203_vanilla": 0.09333333333333334,
+            "203_our_method": 0.10666666666666667,
+            "203_best_baseline": 0.10666666666666667
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.033333333333333326,
+                  -0.013333333333333322,
+                  0.013333333333333336
+                ],
+                "mean": 0.011111111111111113,
+                "lower95": -0.02835906417152608,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.006666666666666668,
+                  -0.06,
+                  0.0
+                ],
+                "mean": -0.017777777777777778,
+                "lower95": -0.07967752694825844,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.026666666666666658,
+                  0.046666666666666676,
+                  0.013333333333333336
+                ],
+                "mean": 0.02888888888888889,
+                "lower95": 0.0006046176414269792,
+                "df": 2
+              }
+            }
+          }
+        },
+        "second_route_inclusive": {
+          "arm_means": {
+            "vanilla": 0.09999999999999999,
+            "our_method": 0.11111111111111112,
+            "best_baseline": 0.12666666666666668
+          },
+          "by_seed": {
+            "201_vanilla": 0.08666666666666667,
+            "201_our_method": 0.12666666666666668,
+            "201_best_baseline": 0.11333333333333333,
+            "202_vanilla": 0.12,
+            "202_our_method": 0.1,
+            "202_best_baseline": 0.16,
+            "203_vanilla": 0.09333333333333334,
+            "203_our_method": 0.10666666666666667,
+            "203_best_baseline": 0.10666666666666667
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.04000000000000001,
+                  -0.01999999999999999,
+                  0.013333333333333336
+                ],
+                "mean": 0.011111111111111118,
+                "lower95": -0.03956848096135509,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.01333333333333335,
+                  -0.06,
+                  0.0
+                ],
+                "mean": -0.01555555555555555,
+                "lower95": -0.08141026005920632,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.026666666666666658,
+                  0.04000000000000001,
+                  0.013333333333333336
+                ],
+                "mean": 0.02666666666666667,
+                "lower95": 0.004188607188706006,
+                "df": 2
+              }
+            }
+          }
+        },
+        "s76_multi_method_102": {
+          "arm_means": {
+            "vanilla": 0.14052287581699346,
+            "our_method": 0.1568627450980392,
+            "best_baseline": 0.17973856209150327
+          },
+          "by_seed": {
+            "201_vanilla": 0.11764705882352941,
+            "201_our_method": 0.17647058823529413,
+            "201_best_baseline": 0.1568627450980392,
+            "202_vanilla": 0.16666666666666666,
+            "202_our_method": 0.13725490196078433,
+            "202_best_baseline": 0.22549019607843138,
+            "203_vanilla": 0.13725490196078433,
+            "203_our_method": 0.1568627450980392,
+            "203_best_baseline": 0.1568627450980392
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.05882352941176472,
+                  -0.02941176470588233,
+                  0.019607843137254888
+                ],
+                "mean": 0.01633986928104576,
+                "lower95": -0.05818894259022807,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.019607843137254916,
+                  -0.08823529411764705,
+                  0.0
+                ],
+                "mean": -0.022875816993464044,
+                "lower95": -0.11972097067530338,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.0392156862745098,
+                  0.05882352941176472,
+                  0.019607843137254888
+                ],
+                "mean": 0.0392156862745098,
+                "lower95": 0.006159716453979398,
+                "df": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "t4_llama": {
+      "model_name": "unsloth/Llama-3.2-3B-Instruct",
+      "official_cli_path": "results/annotation/t4_llama_coverage8_official.json",
+      "adjudicated_labels_path": "results/annotation/adjudicated_labels_t4_llama.jsonl",
+      "per_arm_distribution_adjudicated": {
+        "our_method": {
+          "F5": 92,
+          "F1": 2303,
+          "F2": 129,
+          "F3": 98,
+          "UNC": 1,
+          "F4": 7,
+          "UNS": 17,
+          "AMB": 9
+        },
+        "vanilla": {
+          "F1": 2364,
+          "F3": 116,
+          "F5": 96,
+          "F2": 108,
+          "F4": 10,
+          "UNS": 23,
+          "AMB": 6
+        },
+        "best_baseline": {
+          "F1": 2404,
+          "F3": 115,
+          "F2": 132,
+          "F5": 108,
+          "F4": 6,
+          "AMB": 9,
+          "UNS": 14
+        }
+      },
+      "per_arm_distribution_a1": {
+        "our_method": {
+          "F5": 57,
+          "F1": 2315,
+          "F4": 45,
+          "F3": 87,
+          "F2": 130,
+          "UNC": 7,
+          "UNS": 15
+        },
+        "vanilla": {
+          "F1": 2380,
+          "F3": 98,
+          "F5": 75,
+          "F2": 112,
+          "F4": 43,
+          "UNS": 14,
+          "UNC": 1
+        },
+        "best_baseline": {
+          "F1": 2432,
+          "F3": 93,
+          "F2": 135,
+          "F5": 68,
+          "F4": 42,
+          "UNC": 11,
+          "UNS": 7
+        }
+      },
+      "per_arm_distribution_a2": {
+        "our_method": {
+          "F5": 134,
+          "F1": 2220,
+          "F2": 126,
+          "F3": 152,
+          "UNC": 3,
+          "F4": 7,
+          "UNS": 14
+        },
+        "vanilla": {
+          "F1": 2283,
+          "F3": 163,
+          "F5": 132,
+          "F2": 109,
+          "F4": 12,
+          "UNS": 23,
+          "UNC": 1
+        },
+        "best_baseline": {
+          "F1": 2330,
+          "F3": 155,
+          "F2": 130,
+          "F5": 150,
+          "F4": 9,
+          "UNS": 13,
+          "F6": 1
+        }
+      },
+      "analyses": {
+        "primary_adjudicated_official": {
+          "arm_means": {
+            "vanilla": 0.0911111111111111,
+            "our_method": 0.11777777777777777,
+            "best_baseline": 0.11111111111111112
+          },
+          "by_seed": {
+            "201_vanilla": 0.06,
+            "201_our_method": 0.11333333333333333,
+            "201_best_baseline": 0.12666666666666668,
+            "202_vanilla": 0.08666666666666667,
+            "202_our_method": 0.12,
+            "202_best_baseline": 0.09333333333333334,
+            "203_vanilla": 0.12666666666666668,
+            "203_our_method": 0.12,
+            "203_best_baseline": 0.11333333333333333
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.05333333333333333,
+                  0.033333333333333326,
+                  -0.006666666666666682
+                ],
+                "mean": 0.026666666666666658,
+                "lower95": -0.024837037850070492,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  -0.01333333333333335,
+                  0.026666666666666658,
+                  0.006666666666666668
+                ],
+                "mean": 0.006666666666666658,
+                "lower95": -0.027050422550274334,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.06666666666666668,
+                  0.006666666666666668,
+                  -0.01333333333333335
+                ],
+                "mean": 0.02,
+                "lower95": -0.050187718223872246,
+                "df": 2
+              }
+            }
+          }
+        },
+        "a1_only": {
+          "arm_means": {
+            "vanilla": 0.11555555555555556,
+            "our_method": 0.10666666666666667,
+            "best_baseline": 0.10888888888888888
+          },
+          "by_seed": {
+            "201_vanilla": 0.09333333333333334,
+            "201_our_method": 0.10666666666666667,
+            "201_best_baseline": 0.08666666666666667,
+            "202_vanilla": 0.12666666666666668,
+            "202_our_method": 0.10666666666666667,
+            "202_best_baseline": 0.11333333333333333,
+            "203_vanilla": 0.12666666666666668,
+            "203_our_method": 0.10666666666666667,
+            "203_best_baseline": 0.12666666666666668
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.013333333333333336,
+                  -0.020000000000000004,
+                  -0.020000000000000004
+                ],
+                "mean": -0.00888888888888889,
+                "lower95": -0.04133317311504141,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.020000000000000004,
+                  -0.006666666666666654,
+                  -0.020000000000000004
+                ],
+                "mean": -0.002222222222222218,
+                "lower95": -0.03655802523338031,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  -0.006666666666666668,
+                  -0.01333333333333335,
+                  0.0
+                ],
+                "mean": -0.006666666666666672,
+                "lower95": -0.017905696405647015,
+                "df": 2
+              }
+            }
+          }
+        },
+        "a2_only": {
+          "arm_means": {
+            "vanilla": 0.11555555555555556,
+            "our_method": 0.12666666666666668,
+            "best_baseline": 0.11555555555555556
+          },
+          "by_seed": {
+            "201_vanilla": 0.10666666666666667,
+            "201_our_method": 0.12666666666666668,
+            "201_best_baseline": 0.10666666666666667,
+            "202_vanilla": 0.12,
+            "202_our_method": 0.12666666666666668,
+            "202_best_baseline": 0.12,
+            "203_vanilla": 0.12,
+            "203_our_method": 0.12666666666666668,
+            "203_best_baseline": 0.12
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.020000000000000004,
+                  0.006666666666666682,
+                  0.006666666666666682
+                ],
+                "mean": 0.011111111111111122,
+                "lower95": -0.001866602579349872,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.020000000000000004,
+                  0.006666666666666682,
+                  0.006666666666666682
+                ],
+                "mean": 0.011111111111111122,
+                "lower95": -0.001866602579349872,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0,
+                "lower95": 0.0,
+                "df": 2
+              }
+            }
+          }
+        },
+        "strict_agreement": {
+          "arm_means": {
+            "vanilla": 0.02888888888888889,
+            "our_method": 0.044444444444444446,
+            "best_baseline": 0.044444444444444446
+          },
+          "by_seed": {
+            "201_vanilla": 0.02666666666666667,
+            "201_our_method": 0.04,
+            "201_best_baseline": 0.02666666666666667,
+            "202_vanilla": 0.02666666666666667,
+            "202_our_method": 0.04666666666666667,
+            "202_best_baseline": 0.05333333333333334,
+            "203_vanilla": 0.03333333333333333,
+            "203_our_method": 0.04666666666666667,
+            "203_best_baseline": 0.05333333333333334
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.013333333333333332,
+                  0.02,
+                  0.013333333333333336
+                ],
+                "mean": 0.015555555555555557,
+                "lower95": 0.009066698710325054,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  0.013333333333333332,
+                  -0.006666666666666668,
+                  -0.006666666666666668
+                ],
+                "mean": -1.1564823173178713e-18,
+                "lower95": -0.01946657053569151,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.0,
+                  0.02666666666666667,
+                  0.020000000000000004
+                ],
+                "mean": 0.015555555555555557,
+                "lower95": -0.007840350519068522,
+                "df": 2
+              }
+            }
+          }
+        },
+        "coarse_partition": {
+          "arm_means": {
+            "vanilla": 0.08666666666666667,
+            "our_method": 0.11333333333333333,
+            "best_baseline": 0.10888888888888888
+          },
+          "by_seed": {
+            "201_vanilla": 0.05333333333333334,
+            "201_our_method": 0.10666666666666667,
+            "201_best_baseline": 0.12666666666666668,
+            "202_vanilla": 0.08666666666666667,
+            "202_our_method": 0.11333333333333333,
+            "202_best_baseline": 0.08666666666666667,
+            "203_vanilla": 0.12,
+            "203_our_method": 0.12,
+            "203_best_baseline": 0.11333333333333333
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.05333333333333334,
+                  0.026666666666666658,
+                  0.0
+                ],
+                "mean": 0.026666666666666665,
+                "lower95": -0.018289452289254653,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  -0.020000000000000004,
+                  0.026666666666666658,
+                  0.006666666666666668
+                ],
+                "mean": 0.004444444444444441,
+                "lower95": -0.03502573083819278,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.07333333333333333,
+                  0.0,
+                  -0.006666666666666668
+                ],
+                "mean": 0.022222222222222223,
+                "lower95": -0.05261092551325661,
+                "df": 2
+              }
+            }
+          }
+        },
+        "second_route_inclusive": {
+          "arm_means": {
+            "vanilla": 0.0911111111111111,
+            "our_method": 0.11777777777777777,
+            "best_baseline": 0.11111111111111112
+          },
+          "by_seed": {
+            "201_vanilla": 0.06,
+            "201_our_method": 0.11333333333333333,
+            "201_best_baseline": 0.12666666666666668,
+            "202_vanilla": 0.08666666666666667,
+            "202_our_method": 0.12,
+            "202_best_baseline": 0.09333333333333334,
+            "203_vanilla": 0.12666666666666668,
+            "203_our_method": 0.12,
+            "203_best_baseline": 0.11333333333333333
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.05333333333333333,
+                  0.033333333333333326,
+                  -0.006666666666666682
+                ],
+                "mean": 0.026666666666666658,
+                "lower95": -0.024837037850070492,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  -0.01333333333333335,
+                  0.026666666666666658,
+                  0.006666666666666668
+                ],
+                "mean": 0.006666666666666658,
+                "lower95": -0.027050422550274334,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.06666666666666668,
+                  0.006666666666666668,
+                  -0.01333333333333335
+                ],
+                "mean": 0.02,
+                "lower95": -0.050187718223872246,
+                "df": 2
+              }
+            }
+          }
+        },
+        "s76_multi_method_102": {
+          "arm_means": {
+            "vanilla": 0.13398692810457516,
+            "our_method": 0.16666666666666666,
+            "best_baseline": 0.1568627450980392
+          },
+          "by_seed": {
+            "201_vanilla": 0.08823529411764706,
+            "201_our_method": 0.16666666666666666,
+            "201_best_baseline": 0.17647058823529413,
+            "202_vanilla": 0.12745098039215685,
+            "202_our_method": 0.16666666666666666,
+            "202_best_baseline": 0.13725490196078433,
+            "203_vanilla": 0.18627450980392157,
+            "203_our_method": 0.16666666666666666,
+            "203_best_baseline": 0.1568627450980392
+          },
+          "paired": {
+            "our_method-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.07843137254901959,
+                  0.0392156862745098,
+                  -0.019607843137254916
+                ],
+                "mean": 0.03267973856209149,
+                "lower95": -0.05050929451867881,
+                "df": 2
+              }
+            },
+            "our_method-minus-best_baseline": {
+              "coverage8": {
+                "differences": [
+                  -0.009803921568627472,
+                  0.02941176470588233,
+                  0.009803921568627444
+                ],
+                "mean": 0.009803921568627435,
+                "lower95": -0.023252048251902947,
+                "df": 2
+              }
+            },
+            "best_baseline-minus-vanilla": {
+              "coverage8": {
+                "differences": [
+                  0.08823529411764706,
+                  0.009803921568627472,
+                  -0.02941176470588236
+                ],
+                "mean": 0.022875816993464058,
+                "lower95": -0.07811183892170681,
+                "df": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "model": [
+    "unsloth/Llama-3.2-3B-Instruct",
+    "006f5dcd1393c3add266de40994ba96225e9689d"
+  ],
+  "fits": [
+    {
+      "seed": 201,
+      "arm": "vanilla",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.06
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "arm": "our_method",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.11333333333333333
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "arm": "best_baseline",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.12666666666666668
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "arm": "vanilla",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.08666666666666667
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "arm": "our_method",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.12
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "arm": "best_baseline",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.09333333333333334
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "arm": "vanilla",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.12666666666666668
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "arm": "our_method",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.12
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "arm": "best_baseline",
+      "eval": {
+        "gsm8k_150": {
+          "coverage8": 0.11333333333333333
+        }
+      }
+    }
+  ],
+  "paired": {
+    "gsm8k_150": {
+      "our_method-minus-vanilla": {
+        "coverage8": {
+          "differences": [
+            0.05333333333333333,
+            0.033333333333333326,
+            -0.006666666666666682
+          ],
+          "mean": 0.026666666666666658,
+          "lower95": -0.024837037850070492,
+          "df": 2
+        }
+      },
+      "our_method-minus-best_baseline": {
+        "coverage8": {
+          "differences": [
+            -0.01333333333333335,
+            0.026666666666666658,
+            0.006666666666666668
+          ],
+          "mean": 0.006666666666666658,
+          "lower95": -0.027050422550274334,
+          "df": 2
+        }
+      },
+      "best_baseline-minus-vanilla": {
+        "coverage8": {
+          "differences": [
+            0.06666666666666668,
+            0.006666666666666668,
+            -0.01333333333333335
+          ],
+          "mean": 0.02,
+          "lower95": -0.050187718223872246,
+          "df": 2
+        }
+      }
+    }
+  },
+  "units": "probability difference"
+}

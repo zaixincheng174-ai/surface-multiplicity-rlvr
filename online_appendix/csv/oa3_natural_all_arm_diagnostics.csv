@@ -1,0 +1,17 @@
+model,task,arm,parseable_pct,cap256_pct,cond_acc_pct,firing_pct,pass1_pct
+Qwen,GSM8K,Base,20.69,53.81,68.99,57.06,14.28
+Qwen,GSM8K,vanilla,95.5,4.72,67.48,8.06,64.44
+Qwen,GSM8K,invpi_mean,94.78,4.36,65.74,8.61,62.31
+Qwen,GSM8K,grpo_std,94.72,5.36,69.35,6.67,65.69
+Qwen,SVAMP,Base,35.94,11.81,79.52,50.92,28.58
+Qwen,SVAMP,vanilla,98.56,0.5,78.89,6.69,77.75
+Qwen,SVAMP,invpi_mean,97.11,0.31,78.75,5.61,76.47
+Qwen,SVAMP,grpo_std,98.33,0.67,79.07,5.03,77.75
+Llama,GSM8K,Base,63.08,26.89,82.87,25.72,52.28
+Llama,GSM8K,vanilla,95.72,4.36,79.02,2.67,75.64
+Llama,GSM8K,invpi_mean,95.42,4.36,77.32,3.03,73.78
+Llama,GSM8K,grpo_std,94.97,5.69,81.54,2.03,77.44
+Llama,SVAMP,Base,74.03,9.03,89.08,30.67,65.94
+Llama,SVAMP,vanilla,96.5,2.67,86.87,8.11,83.83
+Llama,SVAMP,invpi_mean,97.19,2.22,85.85,6.92,83.44
+Llama,SVAMP,grpo_std,96.47,3.36,86.84,5.58,83.78
